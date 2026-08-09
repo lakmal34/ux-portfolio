@@ -88,29 +88,6 @@ export function About() {
         </div>
       </section>
 
-      {/* Content Sections */}
-      <section className="px-6 pb-20 max-w-4xl mx-auto">
-        <div className="space-y-8">
-          {aboutSections.map((section) => (
-            <div key={section.heading}>
-              <h2 className="text-3xl mb-4" style={{ fontFamily: '"Fraunces", serif', fontWeight: 400 }}>
-                {section.heading}
-              </h2>
-              <p className="text-lg leading-relaxed text-gray-700">
-                {section.text}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Career Timeline */}
-      <section className="px-6 pb-20">
-        <div className="max-w-6xl mx-auto">
-          <CareerTimeline />
-        </div>
-      </section>
-
       {/* removed image grid per request */}
     </div>
   );

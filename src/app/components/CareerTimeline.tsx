@@ -34,11 +34,6 @@ const cardVariants = {
 export default function CareerTimeline() {
   return (
     <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }} variants={containerVariants} className="w-full">
-      <div className="text-center mb-8">
-        <h2 className="text-3xl md:text-4xl font-semibold" style={{ fontFamily: '"Fraunces", serif' }}>Career Timeline</h2>
-        <p className="text-sm text-gray-500 mt-2">A concise view of roles and impact over time.</p>
-      </div>
-
       <div className="space-y-6">
         {timelineData.map((m, i) => (
           <motion.article key={i} variants={cardVariants} className={`bg-white rounded-2xl p-6 shadow-md border border-transparent hover:shadow-lg transition-shadow`}>
