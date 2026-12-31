@@ -79,9 +79,9 @@ export const caseStudies: CaseStudyItem[] = [
     content: fitRadioContent,
   },
   {
-    slug: 'Middleton’s',
+    slug: 'middletons',
     title: 'Middleton’s',
-    description: 'Simplifying the Art ausction Journey Through Collaborative Design.',
+    description: 'Simplifying the Art Auction Journey Through Collaborative Design.',
     role: 'UX/UI Designer',
     year: '2021',
     client: 'Middleton’s',
@@ -93,7 +93,7 @@ export const caseStudies: CaseStudyItem[] = [
   {
     slug: 'project-management',
     title: 'Project Management',
-    description: 'Interior Design Showcase.',
+    description: 'Designing a flexible project management platform that helps teams stay organised and deliver with confidence.',
     role: 'Creative Director',
     year: '2024',
     client: 'Project Management',
@@ -104,7 +104,8 @@ export const caseStudies: CaseStudyItem[] = [
 ];
 
 export function getCaseStudyBySlug(slug: string) {
-  return caseStudies.find((study) => study.slug === slug) ?? null;
+  const normalized = slug.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  return caseStudies.find((study) => study.slug.replace(/[^a-z0-9]+/g, '') === normalized) ?? null;
 }
 
 export const homeCaseStudyCards = caseStudies.map((study, index) => ({
