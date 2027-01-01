@@ -24,8 +24,9 @@ export function Home() {
         <h1 className="text-4xl md:text-5xl leading-tight mb-8" style={{ fontFamily: '"Fraunces", serif', fontWeight: 400 }}>
           I'm Lakmal Kaviratne,<br />
           UX & Product Designer<br />
-          based in Australia.
+          based on the Gold Coast, Australia.
         </h1>
+        <p className="text-lg text-neutral-600 max-w-2xl mb-8">10+ years designing SaaS, mobile and design-system experiences that help teams ship with clarity.</p>
       </section>
 
       {/* Project Grid */}
@@ -122,10 +123,10 @@ export function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           {/* Left */}
           <div>
-            <p className="text-6xl md:text-7xl mb-3" style={{ fontFamily: '"Fraunces", serif', fontWeight: 400 }}>18.6K+</p>
-            <p className="text-xs tracking-widest uppercase text-gray-500 mb-8">Figma Community Downloads</p>
+            <p className="text-6xl md:text-7xl mb-3" style={{ fontFamily: '"Fraunces", serif', fontWeight: 400 }}>49.9K</p>
+            <p className="text-xs tracking-widest uppercase text-gray-500 mb-8">Figma Community Views</p>
             <p className="text-sm leading-relaxed text-gray-600 mb-8">
-              Design systems and UI libraries trusted by thousands of designers around the world.
+              My Figma Community design system has 49.9K views and 19.6K usages by designers around the world.
             </p>
             <a href="https://www.figma.com/@lakmal" target="_blank" rel="noopener noreferrer" className="text-sm flex items-center gap-2 hover:opacity-60 transition-opacity">
               View Community Profile <span>→</span>
@@ -150,7 +151,7 @@ export function Home() {
           <nav className="flex gap-8 text-xs tracking-widest uppercase text-gray-500">
             <Link to="/" className="hover:opacity-60 transition-opacity">Work</Link>
             <Link to="/about" className="hover:opacity-60 transition-opacity">About</Link>
-            <a href="#" className="hover:opacity-60 transition-opacity">Contact</a>
+            <a href="mailto:lakmalkaviratne@gmail.com" className="hover:opacity-60 transition-opacity">Contact</a>
           </nav>
         </div>
       </footer>
