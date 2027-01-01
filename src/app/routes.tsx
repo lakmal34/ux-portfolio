@@ -1,24 +1,45 @@
-import { createBrowserRouter } from "react-router";
+import { useEffect } from "react";
+import { createBrowserRouter, Outlet, ScrollRestoration, useLocation } from "react-router";
 import { Home } from "./pages/Home";
 import { CaseStudyDetail } from "./pages/CaseStudyDetail";
 import { About } from "./pages/About";
 import { NotFound } from "./pages/NotFound";
+import { getCaseStudyBySlug } from "./content/caseStudyContent";
+
+const SITE = "Lakmal Kaviratne — UX & Product Designer";
+
+function titleFor(pathname: string): string {
+  if (pathname === "/") return SITE;
+  if (pathname === "/about") return `About — ${SITE}`;
+  const match = pathname.match(/^\/case-study\/(.+)$/);
+  if (match) {
+    const study = getCaseStudyBySlug(decodeURIComponent(match[1]));
+    if (study) return `${study.title} — ${SITE}`;
+  }
+  return `Page not found — ${SITE}`;
+}
+
+function RootLayout() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = titleFor(pathname);
+  }, [pathname]);
+  return (
+    <>
+      <ScrollRestoration />
+      <Outlet />
+    </>
+  );
+}
 
 export const router = createBrowserRouter([
   {
-    path: "/",
-    Component: Home,
-  },
-  {
-    path: "/about",
-    Component: About,
-  },
-  {
-    path: "*",
-    Component: NotFound,
-  },
-  {
-    path: "/case-study/:id",
-    Component: CaseStudyDetail,
+    Component: RootLayout,
+    children: [
+      { path: "/", Component: Home },
+      { path: "/about", Component: About },
+      { path: "/case-study/:id", Component: CaseStudyDetail },
+      { path: "*", Component: NotFound },
+    ],
   },
 ]);

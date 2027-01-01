@@ -26,6 +26,7 @@ export function Home() {
           UX & Product Designer<br />
           based on the Gold Coast, Australia.
         </h1>
+        <p className="text-lg text-neutral-600 max-w-2xl mb-8">10+ years designing SaaS, mobile and design-system experiences that help teams ship with clarity.</p>
       </section>
 
       {/* Project Grid */}
