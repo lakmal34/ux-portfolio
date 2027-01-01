@@ -23,21 +23,6 @@ const aboutHighlights = [
   },
 ];
 
-const aboutSections = [
-  {
-    heading: 'Approach',
-    text: 'I combine research, systems thinking and storytelling to design products that feel intuitive and drive business outcomes.',
-  },
-  {
-    heading: 'Why it matters',
-    text: 'Good design removes friction, builds trust, and helps people reach their goals more confidently.',
-  },
-  {
-    heading: 'What I bring',
-    text: 'A pragmatic, human-centered process that turns complexity into clarity across digital experiences.',
-  },
-];
-
 export function About() {
   return (
     <div className="min-h-screen bg-white">

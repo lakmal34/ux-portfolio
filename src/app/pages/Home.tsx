@@ -43,9 +43,11 @@ export function Home() {
               <div className="aspect-[4/3] bg-gray-100 overflow-hidden">
                 <ImageWithFallback
                   src={study.image}
+                  srcSet={study.imageSrcSet}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   alt=""
-                  width={4608}
-                  height={3072}
+                  width={1600}
+                  height={1067}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
