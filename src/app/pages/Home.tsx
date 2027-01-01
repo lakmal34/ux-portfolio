@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import logo from '../../imports/logo.webp';
 import logoOutline from '../../imports/logo-outline.webp';
-import figmaCommunityImg from '../../imports/ChatGPT_Image_Jun_9__2026__08_09_30_PM.webp';
+import figmaCommunityImg from '../../imports/figma-community.webp';
 import { homeCaseStudyCards } from '../content/caseStudyContent';
 
 export function Home() {
@@ -11,7 +11,7 @@ export function Home() {
       {/* Header */}
       <header className="px-6 py-8 flex items-center justify-between max-w-7xl mx-auto">
         <Link to="/" aria-label="Lakmal Kaviratne — home" className="flex items-center">
-          <ImageWithFallback src={logo} alt="" className="w-[60px] h-[60px] object-contain" />
+          <ImageWithFallback src={logo} alt="" width={60} height={60} decoding="async" className="w-[60px] h-[60px] object-contain" />
         </Link>
         <nav aria-label="Primary" className="flex gap-8 text-sm">
           <Link to="/" className="hover:opacity-60 transition-opacity">Work</Link>
@@ -44,6 +44,10 @@ export function Home() {
                 <ImageWithFallback
                   src={study.image}
                   alt=""
+                  width={4608}
+                  height={3072}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
@@ -140,6 +144,10 @@ export function Home() {
             <ImageWithFallback
               src={figmaCommunityImg}
               alt="Preview of Lakmal's Figma Community design system"
+              width={1536}
+              height={1024}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
@@ -150,7 +158,7 @@ export function Home() {
       {/* Footer */}
       <footer className="px-6 py-12 max-w-7xl mx-auto">
         <div className="flex flex-col items-center gap-6">
-          <img src={logoOutline} alt="" aria-hidden="true" className="w-[72px] h-[72px]" />
+          <img src={logoOutline} alt="" aria-hidden="true" width={72} height={72} loading="lazy" decoding="async" className="w-[72px] h-[72px]" />
           <p className="text-xs text-gray-500">© 2026 Lakmal Kaviratne. All rights reserved.</p>
           <nav aria-label="Footer" className="flex gap-8 text-xs tracking-widest uppercase text-gray-500">
             <Link to="/" className="hover:opacity-60 transition-opacity">Work</Link>

@@ -44,7 +44,7 @@ export function About() {
       {/* Header */}
       <header className="px-6 py-8 flex items-center justify-between max-w-7xl mx-auto">
         <Link to="/" aria-label="Lakmal Kaviratne — home" className="flex items-center">
-          <ImageWithFallback src={logo} alt="" className="w-[60px] h-[60px] object-contain" />
+          <ImageWithFallback src={logo} alt="" width={60} height={60} decoding="async" className="w-[60px] h-[60px] object-contain" />
         </Link>
         <nav aria-label="Primary" className="flex gap-8 text-sm">
           <Link to="/" className="hover:opacity-60 transition-opacity">Work</Link>
