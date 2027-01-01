@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { getCaseStudyBySlug } from '../content/caseStudyContent';
@@ -11,7 +11,20 @@ export function CaseStudyDetail() {
   const study = id ? getCaseStudyBySlug(id) : null;
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const openLightbox = (index: number) => {
+    lastFocusedRef.current = document.activeElement as HTMLElement | null;
+    setLightboxIndex(index);
+  };
+
+  const closeLightbox = useCallback(() => {
+    setLightboxIndex(null);
+    lastFocusedRef.current?.focus();
+  }, []);
 
   const goNext = useCallback(() => {
     if (lightboxIndex === null || !study) return;
@@ -98,10 +111,11 @@ export function CaseStudyDetail() {
           : level === 2
             ? 'text-2xl mb-3 mt-6'
             : 'text-xl mb-2 mt-4';
+        const HeadingTag = (level === 1 ? 'h2' : level === 2 ? 'h3' : 'h4') as 'h2' | 'h3' | 'h4';
         blocks.push(
-          <div key={blocks.length} className={className} style={{ fontFamily: '"Fraunces", serif', fontWeight: 400 }}>
+          <HeadingTag key={blocks.length} className={className} style={{ fontFamily: '"Fraunces", serif', fontWeight: 400 }}>
             {renderInlineMarkdown(text)}
-          </div>
+          </HeadingTag>
         );
         return;
       }
@@ -126,10 +140,26 @@ export function CaseStudyDetail() {
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowRight') goNext();
       if (e.key === 'ArrowLeft') goPrev();
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>('button');
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [lightboxIndex, closeLightbox, goNext, goPrev]);
+
+  useEffect(() => {
+    if (lightboxIndex !== null) closeButtonRef.current?.focus();
+  }, [lightboxIndex !== null]);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) videoRef.current?.pause();
+  }, [study]);
 
   useEffect(() => {
     if (lightboxIndex !== null) {
@@ -156,23 +186,24 @@ export function CaseStudyDetail() {
       {/* Header */}
       <header className="px-6 py-8 flex items-center justify-between max-w-7xl mx-auto">
         <div className="flex items-center">
-          <Link to="/">
-            <img src={logo} alt="Lakmal" className="w-[60px] h-[60px]" />
+          <Link to="/" aria-label="Lakmal Kaviratne — home">
+            <img src={logo} alt="" className="w-[60px] h-[60px]" />
           </Link>
         </div>
-        <nav className="flex gap-8 text-sm">
+        <nav aria-label="Primary" className="flex gap-8 text-sm">
           <Link to="/" className="hover:opacity-60 transition-opacity">Work</Link>
           <Link to="/about" className="hover:opacity-60 transition-opacity">About</Link>
         </nav>
       </header>
+      <main id="main-content" tabIndex={-1}>
 
       {/* Breadcrumb */}
       <section className="px-6 py-4 max-w-4xl mx-auto">
-        <div className="flex items-center gap-2 text-sm text-gray-600">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-600">
           <Link to="/" className="hover:text-black transition-colors">Home</Link>
-          <span>/</span>
-          <span className="text-black">{study.title}</span>
-        </div>
+          <span aria-hidden="true">/</span>
+          <span className="text-black" aria-current="page">{study.title}</span>
+        </nav>
       </section>
 
       {/* Hero Section */}
@@ -205,6 +236,8 @@ export function CaseStudyDetail() {
           <div className="aspect-[16/10] bg-gray-100 overflow-hidden">
             {study.heroVideo ? (
               <video
+                ref={videoRef}
+                aria-label={`${study.title} showcase video`}
                 src={study.heroVideo}
                 autoPlay
                 muted
@@ -215,7 +248,7 @@ export function CaseStudyDetail() {
             ) : (
               <ImageWithFallback
                 src={study.heroImage}
-                alt={study.title}
+                alt={`${study.title} case study preview`}
                 className="w-full h-full object-cover"
               />
             )}
@@ -232,16 +265,18 @@ export function CaseStudyDetail() {
 
       {/* Image Grid */}
       <section className="px-6 pb-20">
+        <h2 className="sr-only">Project images</h2>
         <div className="max-w-6xl mx-auto grid grid-cols-3 gap-4">
           {study.images.slice(0, 6).map((image, index) => (
             <button
               key={index}
-              onClick={() => setLightboxIndex(index)}
-              className="aspect-[4/3] bg-gray-100 overflow-hidden block w-full focus:outline-none group"
+              onClick={() => openLightbox(index)}
+              aria-label={`View larger: ${study.title} image ${index + 1}`}
+              className="aspect-[4/3] bg-gray-100 overflow-hidden block w-full group"
             >
               <ImageWithFallback
                 src={image}
-                alt={`${study.title} - Image ${index + 1}`}
+                alt=""
                 className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
             </button>
@@ -252,21 +287,28 @@ export function CaseStudyDetail() {
       {/* Lightbox */}
       {lightboxIndex !== null && (
         <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${study.title} image viewer`}
           className="fixed inset-0 z-50 bg-black/90 overflow-y-auto"
           onClick={closeLightbox}
         >
           <button
+            ref={closeButtonRef}
+            aria-label="Close image viewer"
             onClick={closeLightbox}
             className="fixed top-6 right-6 text-white hover:text-gray-300 transition-colors z-10"
           >
-            <X size={28} />
+            <X size={28} aria-hidden="true" />
           </button>
 
           <button
+            aria-label="Previous image"
             onClick={(e) => { e.stopPropagation(); goPrev(); }}
             className="fixed left-6 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 transition-colors z-10 p-2"
           >
-            <ChevronLeft size={36} />
+            <ChevronLeft size={36} aria-hidden="true" />
           </button>
 
           <div
@@ -278,16 +320,17 @@ export function CaseStudyDetail() {
               alt={`${study.title} - Image ${lightboxIndex + 1}`}
               className="w-full h-auto"
             />
-            <p className="text-center text-gray-400 text-sm mt-4">
+            <p aria-live="polite" className="text-center text-gray-300 text-sm mt-4">
               {lightboxIndex + 1} / {study.images.slice(0, 6).length}
             </p>
           </div>
 
           <button
+            aria-label="Next image"
             onClick={(e) => { e.stopPropagation(); goNext(); }}
             className="fixed right-6 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 transition-colors z-10 p-2"
           >
-            <ChevronRight size={36} />
+            <ChevronRight size={36} aria-hidden="true" />
           </button>
         </div>
       )}
@@ -302,10 +345,11 @@ export function CaseStudyDetail() {
         </Link>
       </section>
 
+      </main>
       {/* Footer */}
       <footer className="px-6 py-12 max-w-7xl mx-auto">
         <div className="flex justify-center">
-          <img src={logoOutline} alt="Lakmal" className="w-[72px] h-[72px]" />
+          <img src={logoOutline} alt="" aria-hidden="true" className="w-[72px] h-[72px]" />
         </div>
       </footer>
     </div>

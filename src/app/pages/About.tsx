@@ -43,22 +43,23 @@ export function About() {
     <div className="min-h-screen bg-white">
       {/* Header */}
       <header className="px-6 py-8 flex items-center justify-between max-w-7xl mx-auto">
-        <Link to="/" className="flex items-center">
-          <ImageWithFallback src={logo} alt="Lakmal" className="w-[60px] h-[60px] object-contain" />
+        <Link to="/" aria-label="Lakmal Kaviratne — home" className="flex items-center">
+          <ImageWithFallback src={logo} alt="" className="w-[60px] h-[60px] object-contain" />
         </Link>
-        <nav className="flex gap-8 text-sm">
+        <nav aria-label="Primary" className="flex gap-8 text-sm">
           <Link to="/" className="hover:opacity-60 transition-opacity">Work</Link>
           <Link to="/about" className="hover:opacity-60 transition-opacity">About</Link>
         </nav>
       </header>
+      <main id="main-content" tabIndex={-1}>
 
       {/* Breadcrumb */}
       <section className="px-6 py-4 max-w-4xl mx-auto">
-        <div className="flex items-center gap-2 text-sm text-gray-600">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-600">
           <Link to="/" className="hover:text-black transition-colors">Home</Link>
-          <span>/</span>
-          <span className="text-black">About</span>
-        </div>
+          <span aria-hidden="true">/</span>
+          <span className="text-black" aria-current="page">About</span>
+        </nav>
       </section>
 
       {/* Hero Section */}
@@ -83,12 +84,14 @@ export function About() {
 
       {/* Centered Career Timeline */}
       <section className="px-6 py-8 flex items-center justify-center min-h-[60vh]">
+        <h2 className="sr-only">Career timeline</h2>
         <div className="w-full max-w-4xl">
           <CareerTimeline />
         </div>
       </section>
 
       {/* removed image grid per request */}
+      </main>
     </div>
   );
 }

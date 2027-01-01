@@ -1,5 +1,5 @@
 import React from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ImageWithFallback } from './figma/ImageWithFallback'
 
 type Milestone = {
@@ -32,8 +32,9 @@ const cardVariants = {
 }
 
 export default function CareerTimeline() {
+  const reduceMotion = useReducedMotion()
   return (
-    <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }} variants={containerVariants} className="w-full">
+    <motion.div initial={reduceMotion ? false : "hidden"} whileInView="show" viewport={{ once: true, amount: 0.15 }} variants={containerVariants} className="w-full">
       <div className="space-y-6">
         {timelineData.map((m, i) => (
           <motion.article key={i} variants={cardVariants} className={`bg-white rounded-2xl p-6 shadow-md border border-transparent hover:shadow-lg transition-shadow`}>
@@ -48,7 +49,7 @@ export default function CareerTimeline() {
                 <div className="flex items-baseline justify-between gap-4">
                   <div>
                     <div className="text-xs text-gray-500">{m.period}</div>
-                    <div className="text-lg font-semibold text-gray-900">{m.title}</div>
+                    <h3 className="text-lg font-semibold text-gray-900">{m.title}</h3>
                     <div className="text-sm text-gray-600">{m.company}</div>
                   </div>
                   {m.isPresent && (
