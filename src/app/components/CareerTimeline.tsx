@@ -1,6 +1,5 @@
 import React from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ImageWithFallback } from './figma/ImageWithFallback'
 
 type Milestone = {
   period: string

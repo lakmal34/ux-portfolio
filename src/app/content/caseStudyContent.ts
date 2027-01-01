@@ -1,6 +1,6 @@
 import transcendentalContent from './case-studies/transcendental-meditation.md?raw';
 import fitRadioContent from './case-studies/fitradio.md?raw';
-import bizzhubContent from './case-studies/bizzhub.md?raw';
+import middletonsContent from './case-studies/middletons.md?raw';
 import projectManagementContent from './case-studies/project-management.md?raw';
 
 import tmVideo from '../../imports/TM_Portfolio_Showcase_45s.mp4';
@@ -21,9 +21,17 @@ import transcendentalHero from '../../imports/transcendental-meditation-hero.web
 import fitRadioHero from '../../imports/fitradio-hero.webp';
 import projectManagementHero from '../../imports/PMheader.webp';
 import firstTileHero from '../../imports/1.webp';
+import firstTile800 from '../../imports/1-800.webp';
+import firstTile1200 from '../../imports/1-1200.webp';
 import secondTileHero from '../../imports/2.webp';
+import secondTile800 from '../../imports/2-800.webp';
+import secondTile1200 from '../../imports/2-1200.webp';
 import thirdTileHero from '../../imports/3.webp';
+import thirdTile800 from '../../imports/3-800.webp';
+import thirdTile1200 from '../../imports/3-1200.webp';
 import fourthTileHero from '../../imports/4.webp';
+import fourthTile800 from '../../imports/4-800.webp';
+import fourthTile1200 from '../../imports/4-1200.webp';
 import middletonImage1 from '../../imports/m1.webp';
 import middletonImage2 from '../../imports/m2.webp';
 import middletonImage3 from '../../imports/m3.webp';
@@ -87,7 +95,7 @@ export const caseStudies: CaseStudyItem[] = [
     heroImage: bizzhubHero,
     heroVideo: middletonBannerVideo,
     images: [middletonImage1, middletonImage2, middletonImage3, middletonImage4, middletonImage5, middletonImage6],
-    content: bizzhubContent,
+    content: middletonsContent,
   },
   {
     slug: 'project-management',
@@ -107,9 +115,17 @@ export function getCaseStudyBySlug(slug: string) {
   return caseStudies.find((study) => study.slug.replace(/[^a-z0-9]+/g, '') === normalized) ?? null;
 }
 
+const homeTileImages = [
+  { src: firstTileHero, srcSet: `${firstTile800} 800w, ${firstTile1200} 1200w, ${firstTileHero} 1600w` },
+  { src: secondTileHero, srcSet: `${secondTile800} 800w, ${secondTile1200} 1200w, ${secondTileHero} 1600w` },
+  { src: thirdTileHero, srcSet: `${thirdTile800} 800w, ${thirdTile1200} 1200w, ${thirdTileHero} 1600w` },
+  { src: fourthTileHero, srcSet: `${fourthTile800} 800w, ${fourthTile1200} 1200w, ${fourthTileHero} 1600w` },
+];
+
 export const homeCaseStudyCards = caseStudies.map((study, index) => ({
   id: study.slug,
   title: study.title,
-  image: index === 0 ? firstTileHero : index === 1 ? secondTileHero : index === 2 ? thirdTileHero : index === 3 ? fourthTileHero : study.heroImage,
+  image: homeTileImages[index]?.src ?? study.heroImage,
+  imageSrcSet: homeTileImages[index]?.srcSet,
   alt: study.title,
 }));
