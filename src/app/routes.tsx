@@ -1,10 +1,11 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { createBrowserRouter, Outlet, ScrollRestoration, useLocation } from "react-router";
 import { Home } from "./pages/Home";
-import { CaseStudyDetail } from "./pages/CaseStudyDetail";
-import { About } from "./pages/About";
-import { NotFound } from "./pages/NotFound";
 import { getCaseStudyBySlug } from "./content/caseStudyContent";
+
+const About = lazy(() => import("./pages/About").then((m) => ({ default: m.About })));
+const CaseStudyDetail = lazy(() => import("./pages/CaseStudyDetail").then((m) => ({ default: m.CaseStudyDetail })));
+const NotFound = lazy(() => import("./pages/NotFound").then((m) => ({ default: m.NotFound })));
 
 const SITE = "Lakmal Kaviratne — UX & Product Designer";
 
@@ -28,7 +29,9 @@ function RootLayout() {
     <>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:text-sm">Skip to content</a>
       <ScrollRestoration />
-      <Outlet />
+      <Suspense fallback={<div className="min-h-screen bg-white" aria-busy="true" />}>
+        <Outlet />
+      </Suspense>
     </>
   );
 }

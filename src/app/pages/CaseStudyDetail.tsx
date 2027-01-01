@@ -187,7 +187,7 @@ export function CaseStudyDetail() {
       <header className="px-6 py-8 flex items-center justify-between max-w-7xl mx-auto">
         <div className="flex items-center">
           <Link to="/" aria-label="Lakmal Kaviratne — home">
-            <img src={logo} alt="" className="w-[60px] h-[60px]" />
+            <img src={logo} alt="" width={60} height={60} decoding="async" className="w-[60px] h-[60px]" />
           </Link>
         </div>
         <nav aria-label="Primary" className="flex gap-8 text-sm">
@@ -239,6 +239,8 @@ export function CaseStudyDetail() {
                 ref={videoRef}
                 aria-label={`${study.title} showcase video`}
                 src={study.heroVideo}
+                poster={study.heroImage}
+                preload="metadata"
                 autoPlay
                 muted
                 loop
@@ -249,6 +251,8 @@ export function CaseStudyDetail() {
               <ImageWithFallback
                 src={study.heroImage}
                 alt={`${study.title} case study preview`}
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-full object-cover"
               />
             )}
@@ -277,6 +281,8 @@ export function CaseStudyDetail() {
               <ImageWithFallback
                 src={image}
                 alt=""
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
             </button>
@@ -318,6 +324,7 @@ export function CaseStudyDetail() {
             <ImageWithFallback
               src={study.images[lightboxIndex]}
               alt={`${study.title} - Image ${lightboxIndex + 1}`}
+              decoding="async"
               className="w-full h-auto"
             />
             <p aria-live="polite" className="text-center text-gray-300 text-sm mt-4">
@@ -349,7 +356,7 @@ export function CaseStudyDetail() {
       {/* Footer */}
       <footer className="px-6 py-12 max-w-7xl mx-auto">
         <div className="flex justify-center">
-          <img src={logoOutline} alt="" aria-hidden="true" className="w-[72px] h-[72px]" />
+          <img src={logoOutline} alt="" aria-hidden="true" width={72} height={72} loading="lazy" decoding="async" className="w-[72px] h-[72px]" />
         </div>
       </footer>
     </div>
